@@ -7,7 +7,7 @@ const { initializeDatabase } = require("./db/db.connect.js");
 const app = express();
 app.use(express.json());
 
-// 1. Initialize Database connection
+// Initialize the database connection.
 initializeDatabase();
 
 const corsOptions = {
@@ -30,5 +30,13 @@ app.use("/api/report", reportRoutes);
 app.get("/", (req, res) => {
   res.send("Welcome to the Anvaya CRM API");
 });
+
+// Allow local execution while exporting the app for Vercel.
+if (require.main === module) {
+  const PORT = process.env.PORT || 5000;
+  app.listen(PORT, () => {
+    console.log(`Anvaya CRM API listening on port ${PORT}`);
+  });
+}
 
 module.exports = app;
